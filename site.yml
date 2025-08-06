@@ -1,0 +1,6 @@
+---
+- name: Deploy Note Taking App
+  hosts: 34.229.201.199
+  become: yes
+  roles:
+    - noteapp

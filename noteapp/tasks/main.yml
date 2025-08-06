@@ -1,0 +1,51 @@
+
+# tasks file for noteapp
+---
+- name: Install required packages
+  yum:
+    name:
+      - python3
+      - python3-pip
+      - sqlite
+    state: present
+
+- name: Install Flask
+  pip:
+    name: flask
+    executable: pip3
+
+- name: Create app directory
+  file:
+    path: /opt/noteapp
+    state: directory
+    mode: '0755'
+
+- name: Create templates directory
+  file:
+    path: /opt/noteapp/templates
+    state: directory
+    mode: '0755'
+
+- name: Create static directory
+  file:
+    path: /opt/noteapp/static
+    state: directory
+    mode: '0755'
+
+- name: Copy Python app
+  copy:
+    src: app.py
+    dest: /opt/noteapp/app.py
+    mode: '0755'
+
+- name: Copy HTML template
+  copy:
+    src: templates/index.html
+    dest: /opt/noteapp/templates/index.html
+    mode: '0644'
+
+- name: Copy CSS file
+  copy:
+    src: static/style.css
+    dest: /opt/noteapp/static/style.css
+    mode: '0644'
